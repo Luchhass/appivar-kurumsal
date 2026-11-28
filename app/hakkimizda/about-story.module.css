@@ -1,0 +1,32 @@
+.section {
+  --section-bg: var(--paper);
+}
+
+.copy {
+  display: grid;
+  gap: clamp(3rem, 8vw, 7rem);
+  max-width: 72ch;
+}
+
+.copy article {
+  display: grid;
+  grid-template-columns: minmax(10rem, .7fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 5vw, 6rem);
+  align-items: start;
+}
+
+.copy h3 {
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+  line-height: 1;
+}
+
+.copy p {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.75;
+}
+
+@media (max-width: 44rem) {
+  .copy article { grid-template-columns: 1fr; gap: .8rem; }
+}

@@ -1,0 +1,67 @@
+.frame {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.message {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.heading {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  width: 100%;
+  max-width: min(78vw, 90rem);
+  margin-inline: auto;
+  transform: translateY(-50%);
+  text-align: center;
+  display: grid;
+  gap: clamp(.25rem, 1vw, .9rem);
+  font-size: clamp(2.1rem, 7.2vw, 9rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .97;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.headline {
+  font-size: inherit;
+}
+
+.accentLine {
+  display: block;
+  color: inherit;
+  font-size: inherit;
+}
+
+.description {
+  position: absolute;
+  inset-block-start: calc(50% + var(--intro-title-half, clamp(3.5rem, 8.3vw, 9.5rem)) + var(--intro-title-gap, clamp(1rem, 2vw, 2rem)));
+  inset-inline: 0;
+  width: min(100%, 40ch);
+  text-align: center;
+  margin-inline: auto;
+  color: inherit;
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem clamp(1rem, 2.4vw, 1.6rem);
+  flex: 0 0 auto;
+  margin-top: clamp(1.15rem, 2.3vw, 1.85rem);
+}
+
+.actions > a { border-radius: 0; }

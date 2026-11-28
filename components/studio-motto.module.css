@@ -1,0 +1,36 @@
+.section {
+  --section-bg: var(--paper);
+  color: var(--ink);
+}
+
+.inner {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: var(--weight-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 31ch;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 5.4vw, 6rem);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+  line-height: .98;
+}
+
+@media (max-width: 44rem) {
+  .description { max-width: 18ch; font-size: clamp(2.1rem, 10vw, 4rem); }
+}
