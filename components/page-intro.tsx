@@ -1,29 +1,35 @@
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import "@fontsource/barlow-condensed/900.css";
+import { Section } from "./section";
 import styles from "./page-intro.module.css";
 
 type PageIntroProps = {
   title: string;
-  accent?: string;
-  description: ReactNode;
-  actions: ReactNode;
+  description: string;
+  secondLine?: string;
+  image?: StaticImageData;
+  actions?: ReactNode;
 };
 
-export function PageIntro({ title, accent, description, actions }: PageIntroProps) {
+export function PageIntro({ title, secondLine, description, image, actions }: PageIntroProps) {
   return (
-    <section className="screen page-intro" aria-labelledby="page-heading">
-      <div className={styles.frame}>
-        <div className={styles.message}>
-          <h1 className={styles.heading} id="page-heading">
-            <span className={styles.headline}>{title}</span>
-            {accent && <span className={styles.accentLine}>{accent}</span>}
-          </h1>
-
-          <p className={styles.description}>{description}</p>
+    <Section
+      labelledBy="page-heading"
+      variant={image ? "hero" : "intro"}
+      surface="brand"
+      className={styles.intro}
+    >
+      {image && (
+        <div className={styles.background} aria-hidden="true">
+          <Image src={image} alt="" preload unoptimized />
         </div>
-
-        <div className={styles.actions}>{actions}</div>
-      </div>
-    </section>
+      )}
+      <h1 id="page-heading">
+        {title}
+        {secondLine && <span> {secondLine}</span>}
+      </h1>
+      <p className="lead">{description}</p>
+      {actions && <div className="actions">{actions}</div>}
+    </Section>
   );
 }

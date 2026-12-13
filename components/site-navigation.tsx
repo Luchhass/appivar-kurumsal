@@ -1,55 +1,45 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { navigation } from "@/content/site";
-import { Brand } from "./brand";
+import styles from "./site-header.module.css";
 
-export function SiteNavigation() {
-  const pathname = usePathname();
-  const nav = useRef<HTMLElement>(null);
+export function SiteNavigation({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const header = nav.current?.closest("header");
-    if (!header) return;
-
-    const surfaces = document.querySelectorAll(".page-intro, .site-footer");
-    const syncHeaderColor = () => {
-      const line = header.getBoundingClientRect().height / 2;
-      const onPrimary = [...surfaces].some((surface) => {
-        const { top, bottom } = surface.getBoundingClientRect();
-        return top <= line && bottom > line;
-      });
-      header.dataset.onPrimary = String(onPrimary);
-    };
-
-    syncHeaderColor();
-    window.addEventListener("scroll", syncHeaderColor, { passive: true });
-    window.addEventListener("resize", syncHeaderColor);
-    return () => {
-      window.removeEventListener("scroll", syncHeaderColor);
-      window.removeEventListener("resize", syncHeaderColor);
-    };
-  }, [pathname]);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <>
-      <button className={`menu-toggle${open ? " is-open" : ""}`} type="button" aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen((value) => !value)}>
-        <span className="sr-only">Menüyü aç</span>
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
+    <nav
+      aria-label="Ana menü"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={toggle}
+        className={styles.toggle}
+        type="button"
+        aria-expanded={open}
+        aria-controls="main-navigation"
+        aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
+        onClick={() => setOpen(!open)}
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d={open ? "M5 5l14 14M19 5 5 19" : "M2 5h20M2 12h20M2 19h20"} stroke="currentColor" strokeWidth="2" />
+        </svg>
       </button>
-    <nav ref={nav} id="main-navigation" className={`site-nav${open ? " is-open" : ""}`} aria-label="Ana menü">
-      <div className="mobile-menu-head"><Brand /></div>
-      {navigation.map(({ href, label }) => (
-        <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
-          {label}
-        </Link>
-      ))}
+      <div id="main-navigation" className={styles.links} data-open={open}>
+        {navigation.map(({ href, label }) => (
+          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
+            {label}
+          </Link>
+        ))}
+      </div>
     </nav>
-    </>
   );
 }

@@ -1,67 +1,57 @@
-.frame {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 0;
-}
-
-.message {
+.intro {
   position: relative;
-  display: block;
-  flex: 1 1 auto;
-  min-height: 0;
+  isolation: isolate;
+  text-align: center;
 }
 
-.heading {
+.intro[data-section] {
+  gap: var(--copy-gap);
+}
+
+.intro[data-section="hero"] {
+  grid-template-rows: 1fr auto 1fr auto;
+}
+
+.background {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline: 0;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background img {
+  display: block;
   width: 100%;
-  max-width: min(78vw, 90rem);
-  margin-inline: auto;
-  transform: translateY(-50%);
-  text-align: center;
-  display: grid;
-  gap: clamp(.25rem, 1vw, .9rem);
-  font-size: clamp(2.1rem, 7.2vw, 9rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: .97;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+  height: 100%;
+  object-fit: cover;
 }
 
-.headline {
-  font-size: inherit;
+/* Keep the glass edges clear of the wordmark and action links. */
+@container (orientation: portrait) {
+  .background img {
+    width: 100cqh;
+    height: 100cqw;
+    transform-origin: top left;
+    transform: translateX(100cqw) rotate(90deg) scale(1.08);
+  }
 }
 
-.accentLine {
+.intro h1 {
+  justify-self: center;
+  width: min(100%, 90rem);
+}
+
+.intro[data-section="hero"]::before { content: ""; }
+
+.intro h1 span {
   display: block;
-  color: inherit;
-  font-size: inherit;
+  margin-top: var(--space-2);
 }
 
-.description {
-  position: absolute;
-  inset-block-start: calc(50% + var(--intro-title-half, clamp(3.5rem, 8.3vw, 9.5rem)) + var(--intro-title-gap, clamp(1rem, 2vw, 2rem)));
-  inset-inline: 0;
-  width: min(100%, 40ch);
-  text-align: center;
-  margin-inline: auto;
-  color: inherit;
-  font-size: clamp(1rem, 1.45vw, 1.3rem);
-  line-height: 1.6;
-  text-wrap: pretty;
+.intro p {
+  justify-self: center;
+  max-width: var(--measure-short);
+  text-wrap: balance;
 }
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .65rem clamp(1rem, 2.4vw, 1.6rem);
-  flex: 0 0 auto;
-  margin-top: clamp(1.15rem, 2.3vw, 1.85rem);
-}
-
-.actions > a { border-radius: 0; }

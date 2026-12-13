@@ -1,9 +1,10 @@
 "use server";
 
 import nodemailer from "nodemailer";
+import { contactFields, type ContactFieldName } from "@/content/contact";
 import { site } from "@/content/site";
 
-type FieldErrors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
+type FieldErrors = Partial<Record<ContactFieldName, string>>;
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -19,7 +20,7 @@ const success: ContactFormState = {
   message: "Mesajınız gönderildi. Teşekkür ederiz.",
 };
 
-function readText(formData: FormData, name: string) {
+function readText(formData: FormData, name: ContactFieldName | "website") {
   const value = formData.get(name);
   return typeof value === "string" ? value.trim() : "";
 }
@@ -30,30 +31,28 @@ export async function sendContactMessage(
 ): Promise<ContactFormState> {
   if (readText(formData, "website")) return success;
 
-  const name = readText(formData, "name");
-  const email = readText(formData, "email");
-  const subject = readText(formData, "subject");
-  const message = readText(formData, "message");
-
+  const values = {
+    name: readText(formData, "name"),
+    email: readText(formData, "email"),
+    subject: readText(formData, "subject"),
+    message: readText(formData, "message"),
+  };
   const fields: FieldErrors = {};
 
-  if (name.length < 2 || name.length > 100 || headerBreak.test(name)) {
-    fields.name = "Adınızı ve soyadınızı 2 ile 100 karakter arasında girin.";
-  }
-  if (email.length > 254 || !emailPattern.test(email)) {
-    fields.email = "Geçerli bir e-posta adresi girin.";
-  }
-  if (subject.length < 3 || subject.length > 140 || headerBreak.test(subject)) {
-    fields.subject = "Konuyu 3 ile 140 karakter arasında girin.";
-  }
-  if (message.length < 10 || message.length > 2_000) {
-    fields.message = "Mesajınızı 10 ile 2.000 karakter arasında yazın.";
+  for (const field of contactFields) {
+    const value = values[field.name];
+    const invalidLength = value.length > field.maxLength ||
+      ("minLength" in field && value.length < field.minLength);
+    const invalidFormat = (field.type === "text" && headerBreak.test(value)) ||
+      (field.type === "email" && !emailPattern.test(value));
+    if (invalidLength || invalidFormat) fields[field.name] = field.error;
   }
 
   if (Object.keys(fields).length > 0) {
     return { status: "error", message: "Lütfen işaretli alanları kontrol edin.", fields };
   }
 
+  const { name, email, subject, message } = values;
   const host = process.env.SMTP_HOST?.trim();
   const port = Number(process.env.SMTP_PORT || "587");
   const user = process.env.SMTP_USER?.trim();

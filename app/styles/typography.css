@@ -1,0 +1,53 @@
+body {
+  font: var(--weight-body) var(--size-body)/1.55 var(--font-body);
+}
+
+:where(main h1, main h2, main h3, .display-title, .subheading) {
+  font: var(--weight-heading) var(--size-card)/1.1 var(--font-heading);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+:where(main h1) {
+  font-size: var(--size-page);
+  font-weight: var(--weight-display);
+  line-height: .98;
+  text-transform: uppercase;
+}
+
+:where(main h2) {
+  font-size: var(--size-section);
+  line-height: 1.05;
+}
+
+.display-title {
+  font-size: var(--size-display);
+  line-height: 1;
+}
+
+.subheading {
+  font-size: var(--size-subheading);
+  line-height: 1.05;
+}
+
+.lead {
+  max-width: var(--measure);
+  font-size: var(--size-lead);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: color-mix(in srgb, var(--strong, var(--ink)) 72%, var(--ink-deep));
+  font: var(--weight-ui) var(--size-label)/1.4 var(--font-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ui-label {
+  font: var(--weight-ui) var(--size-ui)/1.5 var(--font-body);
+}
+
+.small {
+  font-size: var(--size-small);
+}

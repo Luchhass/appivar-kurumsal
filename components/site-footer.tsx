@@ -5,15 +5,15 @@ import styles from "./site-footer.module.css";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className={styles.footer}>
       <div className={styles.columns}>
         <div className={styles.identity}>
           <Brand />
-          <p>İşletmelerin günlük işlerini kolaylaştıran web ve mobil yazılım ürünleri geliştiriyoruz.</p>
+          <p>{site.description}</p>
         </div>
 
         <nav aria-labelledby="footer-links-heading">
-          <h2 className={styles.heading} id="footer-links-heading">Hızlı bağlantılar</h2>
+          <h2 className="ui-label" id="footer-links-heading">Hızlı bağlantılar</h2>
           <ul className={styles.links} role="list">
             {navigation.map(({ href, label }) => (
               <li key={href}><Link href={href}>{label}</Link></li>
@@ -22,7 +22,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className={styles.heading}>İletişim</h2>
+          <h2 className="ui-label">İletişim</h2>
           <address className={styles.contact}>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.phoneHref}>{site.phone}</a>
@@ -31,7 +31,7 @@ export function SiteFooter() {
       </div>
 
       <p className={styles.legal}>
-        <small>© {site.foundingYear} {site.name}. Tüm hakları saklıdır.</small>
+        <small className="small">© {site.foundingYear} {site.name}. Tüm hakları saklıdır.</small>
       </p>
     </footer>
   );

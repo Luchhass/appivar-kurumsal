@@ -1,0 +1,117 @@
+.preview {
+  container-type: size;
+  display: var(--preview-display, grid);
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.phone,
+.browser {
+  position: relative;
+  background: var(--surface);
+  box-shadow: 0 var(--space-5) var(--space-8) color-mix(in srgb, var(--strong) 22%, transparent);
+}
+
+.screen {
+  position: absolute;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.screen img { object-fit: cover; }
+
+/* Fit the device to its own grid cell, including when the copy wraps. */
+.phone {
+  width: min(94cqw, 46cqh, 18rem);
+  aspect-ratio: 9 / 18.4;
+  border-radius: 17% / 8.3%;
+  background: var(--ink-deep);
+}
+
+.phone .screen {
+  inset: 1.85% 3.8%;
+  border-radius: 14.5% / 6.9%;
+  background: var(--surface);
+}
+
+.photo {
+  position: relative;
+  height: 100%;
+}
+
+.phone .photo { height: 71%; }
+
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  background: var(--ink-deep);
+}
+
+.phone::before {
+  inset: 1% 29% auto;
+  height: 4.2%;
+  border-radius: 0 0 16% 16% / 0 0 78% 78%;
+}
+
+.phone::after {
+  inset: auto 34% 3.8%;
+  height: .8%;
+  border-radius: 1rem;
+}
+
+.placeholder {
+  position: absolute;
+  inset: auto 11% 9%;
+  height: 18%;
+  display: grid;
+  align-content: center;
+  gap: 15%;
+}
+
+.placeholder span {
+  width: 85%;
+  aspect-ratio: 20;
+  border-radius: 1rem;
+  background: var(--tint);
+}
+
+.placeholder span:first-child { width: 58%; background: var(--strong); aspect-ratio: 9; }
+.placeholder span:last-child { width: 68%; aspect-ratio: 16; }
+
+.browser {
+  container-type: inline-size;
+  width: min(100cqw, 134cqh, 34rem);
+  aspect-ratio: 1.45;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.browser::before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  width: 1.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  color: var(--strong);
+  box-shadow: 3.2cqw 0, 6.4cqw 0;
+}
+
+.browser .screen { inset: 12% 0 0; }
+
+.preview[data-compact="true"] .phone {
+  width: min(94cqw, 46cqh, 7rem);
+}
+
+.preview[data-compact="true"] .browser {
+  width: min(94cqw, 134cqh, 15rem);
+}
+
+.preview[data-compact="true"] :is(.phone, .browser) {
+  box-shadow: 0 var(--space-2) var(--space-4) color-mix(in srgb, var(--strong) 22%, transparent);
+}

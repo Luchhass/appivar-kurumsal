@@ -1,0 +1,90 @@
+.showcase {
+  --section-background: var(--project-backdrop);
+  container-type: size;
+  height: var(--viewport);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: var(--project-panel-columns, minmax(0, 1.15fr) minmax(0, .85fr));
+  grid-template-rows: minmax(min-content, 1fr);
+  gap: var(--column-gap) var(--project-panel-gap, var(--column-gap));
+  min-height: 0;
+  padding: var(--panel-padding) clamp(var(--panel-padding), 4vw, 4rem);
+  border-radius: var(--radius-card);
+  background: var(--project-surface);
+  box-shadow: var(--shadow-card);
+  overflow: auto;
+}
+
+@media (min-width: 64rem) {
+  .panel {
+    justify-self: center;
+    width: min(90%, 72rem);
+  }
+
+  .panel:has(> [data-preview="phone"]) {
+    --project-panel-columns: minmax(0, 1fr) 12rem;
+    --project-panel-gap: clamp(var(--space-6), 3vw, var(--space-12));
+    width: min(90%, 58rem);
+  }
+}
+
+.copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-width: 0;
+  gap: var(--grid-gap);
+}
+
+.title {
+  font-size: clamp(2rem, min(5.2cqw, 12cqh), var(--size-section));
+  line-height: 1;
+}
+
+.title span {
+  display: block;
+  color: var(--strong);
+}
+
+@container (max-width: 42rem) and (orientation: portrait) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--copy-gap);
+    padding: var(--card-padding);
+  }
+
+  .copy {
+    justify-items: center;
+    text-align: center;
+    gap: var(--copy-gap);
+  }
+
+  .title { font-size: clamp(1.875rem, 10cqw, 3rem); }
+}
+
+@container (max-height: 24rem) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) 30%;
+    gap: var(--grid-gap);
+    padding: var(--space-3) var(--card-padding);
+  }
+
+  .copy { gap: var(--space-2); }
+  .title { font-size: clamp(1.5rem, 11cqh, 2.25rem); }
+  .copy p { font-size: var(--size-small); line-height: 1.45; }
+}
+
+@container (max-height: 16rem) or ((max-width: 36rem) and (max-height: 24rem)) {
+  .panel {
+    --preview-display: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1fr);
+  }
+
+  .title span { display: inline; }
+  .copy { justify-items: start; text-align: start; }
+}
