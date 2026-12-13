@@ -1,0 +1,50 @@
+.section {
+  --section-align: stretch;
+  grid-template-rows: auto 1fr;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  gap: var(--grid-gap);
+}
+
+.card {
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  padding: var(--panel-padding);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--brand-cyan) 17%, var(--surface));
+}
+
+.card h3 { font-size: var(--size-subheading); }
+.card p { max-width: var(--measure); }
+
+.card:first-child {
+  grid-row: span 2;
+  align-content: end;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--brand-cyan) 32%, var(--ink-deep)), transparent 70%),
+    var(--ink-deep);
+  color: var(--surface);
+}
+
+.card:first-child h3 {
+  max-width: 18ch;
+  font-size: var(--size-section);
+}
+
+.card:last-child {
+  background: color-mix(in srgb, var(--brand-green) 23%, var(--surface));
+}
+
+@media (max-width: 48rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .card:first-child { grid-row: auto; }
+}

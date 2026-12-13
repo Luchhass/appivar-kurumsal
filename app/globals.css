@@ -27,8 +27,14 @@ main:focus { outline: none; }
   outline-offset: var(--space-1);
 }
 
-/* Sections reserve room for the fixed header in their own padding. */
+/* Full sections already leave room for the fixed header. */
 [data-section] { scroll-margin-top: calc(-1 * var(--header-height)); }
+
+@media (forced-colors: none) {
+  :is(main, footer) [style*="--header-cutoff"]:not(:focus-within) {
+    clip-path: inset(var(--header-cutoff) 0 0);
+  }
+}
 
 .sr-only,
 .skip-link:not(:focus) {

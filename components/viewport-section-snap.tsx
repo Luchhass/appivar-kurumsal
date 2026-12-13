@@ -6,12 +6,14 @@ import { useEffect } from "react";
 const IDLE_MS = 220;
 const ALIGN_MS = 280;
 const WHEEL_STEP = .12;
+const SNAP_RADIUS_RATIO = .18;
+const SNAP_RADIUS_MAX = 180;
 
 type WheelGesture = { origin: number; direction: number; timestamp: number };
 
 function nearbySection(gesture?: WheelGesture) {
   const viewport = window.innerHeight;
-  const radius = Math.min(120, viewport * .12);
+  const radius = Math.min(SNAP_RADIUS_MAX, viewport * SNAP_RADIUS_RATIO);
   const sections = document.querySelectorAll('main [data-section]:not([data-section="intro"])');
 
   for (const section of sections) {

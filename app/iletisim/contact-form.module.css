@@ -1,6 +1,12 @@
+.section {
+  --section-align: stretch;
+  --content-width: 72rem;
+}
+
 .layout {
+  --contact-padding: clamp(var(--space-5), min(3vw, 4dvh), 2.5rem);
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: var(--shadow-card);
@@ -9,9 +15,9 @@
 .intro {
   display: grid;
   align-content: space-between;
-  gap: var(--section-gap);
+  gap: var(--grid-gap);
   min-width: 0;
-  padding: var(--panel-padding);
+  padding: var(--contact-padding);
   border-radius: var(--radius-card) 0 0 var(--radius-card);
   background: var(--brand-surface);
 }
@@ -21,7 +27,7 @@
   gap: var(--copy-gap);
 }
 
-.copy h2 { max-width: 13ch; }
+.copy h2 { max-width: 14ch; }
 .copy p { max-width: var(--measure-short); }
 
 .channels {
@@ -57,16 +63,17 @@
 .form {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: var(--section-gap);
+  align-content: center;
+  gap: var(--copy-gap);
   min-width: 0;
-  padding: var(--panel-padding);
+  padding: var(--contact-padding);
+  padding-inline: clamp(var(--contact-padding), 4vw, 4rem);
 }
 
 .fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--grid-gap);
+  gap: var(--copy-gap) var(--grid-gap);
 }
 
 .field {
@@ -82,28 +89,41 @@
   min-width: 0;
   width: 100%;
   min-height: var(--control-height);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--paper);
-}
-
-.field :is(input, textarea)::placeholder {
-  color: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 55%, var(--surface));
+  border-radius: 0;
+  background: transparent;
 }
 
 .field textarea {
-  min-height: 7rem;
+  min-height: 6rem;
   resize: vertical;
 }
 
 .field [aria-invalid="true"] { border-color: var(--error); }
+
+@media (forced-colors: none) {
+  .field :is(input, textarea):focus {
+    --field-focus: color-mix(in srgb, var(--brand-cyan) 60%, var(--ink));
+    outline: none;
+    border-bottom-color: var(--field-focus);
+    box-shadow: inset 0 -1px var(--field-focus);
+    background: color-mix(in srgb, var(--brand-cyan) 7%, var(--surface));
+  }
+
+  .field :is(input, textarea)[aria-invalid="true"]:focus {
+    --field-focus: var(--error);
+  }
+}
 
 .actions {
   display: grid;
   justify-items: start;
   gap: var(--space-2);
 }
+
+.status:empty { position: absolute; }
 
 .status:not(:empty) {
   padding: var(--space-2) var(--space-3);
@@ -119,6 +139,7 @@
 @media (max-width: 54rem) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .intro { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .copy h2 { max-width: none; }
 }
 
 @media (max-width: 40rem) {

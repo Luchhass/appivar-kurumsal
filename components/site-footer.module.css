@@ -1,11 +1,16 @@
 .footer {
-  padding: var(--edge);
+  padding: var(--section-gap) var(--gutter) var(--space-4);
   background: var(--brand-surface);
+}
+
+.inner {
+  max-width: var(--content-width);
+  margin-inline: auto;
 }
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: var(--section-gap);
 }
@@ -18,30 +23,49 @@
 .links,
 .contact {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--size-ui);
+}
+
+.links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: var(--space-3);
   padding: 0;
   list-style: none;
 }
 
-.columns a {
+.links a,
+.contact a {
   justify-self: start;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.columns a:hover {
+.links a:is(:hover, :focus-visible),
+.contact a:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: .25em;
 }
 
+.contactGroup {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.contact { min-width: 0; }
+
 .legal {
   margin-top: var(--section-gap);
-  padding-top: var(--copy-gap);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 60rem) {
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .identity { grid-column: 1 / -1; }
+}
+
+@media (max-width: 34rem) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
 }

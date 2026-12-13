@@ -10,7 +10,7 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro {...intros.contact} />
-      <Section id="mesaj-gonder" labelledBy="contact-title" surface="soft">
+      <Section id="mesaj-gonder" labelledBy="contact-title" surface="soft" className={styles.section}>
         <div className={styles.layout}>
           <div className={styles.intro}>
             <div className={styles.copy}>

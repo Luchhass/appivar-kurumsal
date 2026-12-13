@@ -1,7 +1,7 @@
 export const contact = {
   title: "Nasıl yardımcı olabiliriz?",
   description: "Yeni bir ürün fikriniz ya da çözmek istediğiniz bir sorun varsa bize anlatın. İhtiyacınızı birlikte netleştirelim.",
-  formTitle: "Bize yazın",
+  formTitle: "İletişim formu",
   emailLabel: "E-posta",
   phoneLabel: "Telefon",
   submit: "Mesajı gönder",
@@ -11,7 +11,7 @@ export const contact = {
 export const contactFields = [
   {
     name: "name",
-    label: "Adınız ve soyadınız",
+    label: "Ad soyad",
     type: "text",
     autoComplete: "name",
     minLength: 2,
@@ -20,7 +20,7 @@ export const contactFields = [
   },
   {
     name: "email",
-    label: "E-posta adresiniz",
+    label: "E-posta",
     type: "email",
     autoComplete: "email",
     maxLength: 254,
@@ -29,7 +29,6 @@ export const contactFields = [
   {
     name: "subject",
     label: "Konu",
-    placeholder: "Örn. Yeni bir web sitesi",
     type: "text",
     autoComplete: "off",
     minLength: 3,
@@ -39,7 +38,6 @@ export const contactFields = [
   {
     name: "message",
     label: "Mesajınız",
-    placeholder: "Ne yapmak istediğinizi ve varsa hedef tarihinizi paylaşın.",
     type: "textarea",
     minLength: 10,
     maxLength: 2_000,

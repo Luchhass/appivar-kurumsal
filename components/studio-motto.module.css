@@ -7,3 +7,13 @@
 
 .motto h2 { align-self: end; }
 .motto p { max-width: 31ch; }
+
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .accent {
+      background-image: linear-gradient(90deg, var(--brand-cyan), var(--brand-green));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}

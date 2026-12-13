@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StudioApproach } from "@/components/studio-approach";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectList } from "@/components/project-list";
 import { Section } from "@/components/section";
@@ -30,6 +31,7 @@ export default function HomePage() {
       >
         <ProjectList items={projects.slice(0, 4)} />
       </Section>
+      <StudioApproach />
     </>
   );
 }

@@ -17,8 +17,7 @@ export function ContactForm() {
   }, initialState);
 
   return (
-    <form className={styles.form} action={submit} aria-labelledby="contact-form-title" aria-busy={pending}>
-      <h3 id="contact-form-title" className="subheading">{contact.formTitle}</h3>
+    <form className={styles.form} action={submit} aria-label={contact.formTitle} aria-busy={pending}>
       <div className={styles.fields}>
         {contactFields.map(({ name, label, type, error: _error, ...attributes }) => {
           const id = `contact-${name}`;
@@ -41,7 +40,7 @@ export function ContactForm() {
           return (
             <div key={name} className={styles.field} data-full={name === "subject" || name === "message"}>
               <label className="ui-label" htmlFor={id}>{label}</label>
-              {type === "textarea" ? <textarea {...control} rows={4} /> : <input {...control} type={type} />}
+              {type === "textarea" ? <textarea {...control} rows={3} /> : <input {...control} type={type} />}
               {error && <p className="small" id={`${id}-error`}>{error}</p>}
             </div>
           );
@@ -55,7 +54,6 @@ export function ContactForm() {
       <div className={styles.actions}>
         <button className="button" type="submit" disabled={pending}>
           {pending ? contact.submitting : contact.submit}
-          {!pending && <span aria-hidden="true">↗</span>}
         </button>
         <p className={`small ${styles.status}`} data-status={state.status} role="status">
           {pending ? "" : state.message}
